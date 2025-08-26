@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Newton's Third Law</title>
+  </head>
+  <body>
+    <h1>Newton's Third Law: Action and Reaction</h1>
+
+    <h2><strong>Example 1</strong> with ball</h2>
+    <div id="scene">
+      <div id="ball"></div>
+      <div id="wall"></div>
+      <div id="action-arrow" class="arrow"></div>
+      <div id="reaction-arrow" class="arrow"></div>
+    </div>
+
+    <h2><strong>Example 2</strong> with rocket</h2>
+    <div id="scene2">
+      <div id="rocket">
+        <div id="flame"></div>
+      </div>
+      <div id="arrow-down" class="arrow-down"></div>
+      <div id="arrow-up" class="arrow-up"></div>
+    </div>
+
+    <script>
+      /* ---------------- Escena 1: Pelota ---------------- */
+      const ball = document.getElementById("ball");
+      const wall = document.getElementById("wall");
+      const scene = document.getElementById("scene");
+      const actionArrow = document.getElementById("action-arrow");
+      const reactionArrow = document.getElementById("reaction-arrow");
+
+      let position = 0;
+      let speed = 10;
+      let direction = 1;
+
+      function animateBall() {
+        position += speed * direction;
+        ball.style.left = position + "px";
+
+        const wallPosition = scene.offsetWidth - wall.offsetWidth;
+        if (position + ball.offsetWidth > wallPosition && direction === 1) {
+          direction = -1;
+          position = wallPosition - ball.offsetWidth;
+
+          actionArrow.classList.add("visible");
+          reactionArrow.classList.add("visible");
+
+          setTimeout(() => {
+            actionArrow.classList.remove("visible");
+            reactionArrow.classList.remove("visible");
+          }, 500);
+        }
+
+        if (position < 0 && direction === -1) {
+          direction = 1;
+          position = 0;
+        }
+
+        requestAnimationFrame(animateBall);
+      }
+      animateBall();
+
+      /* ---------------- Escena 2: Cohete ---------------- */
+      const rocket = document.getElementById("rocket");
+      const arrowDown = document.getElementById("arrow-down");
+      const arrowUp = document.getElementById("arrow-up");
+
+      let rocketY = 10;
+      function animateRocket() {
+        rocketY += 1;
+        rocket.style.bottom = rocketY + "px";
+
+        arrowDown.classList.add("show");
+        arrowUp.classList.add("show");
+
+        if (rocketY > 200) {
+          rocketY = 10;
+        }
+        requestAnimationFrame(animateRocket);
+      }
+      animateRocket();
+    </script>
+  </body>
+</html>
